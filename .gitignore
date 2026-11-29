@@ -1,0 +1,5 @@
+node_modules/
+.demo-ledger.json
+.test-ledger.json
+dist/
+*.log

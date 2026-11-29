@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b8c"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3ddc97"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1117"/>
+      <stop offset="100%" stop-color="#0a0d12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="520" fill="url(#bg)"/>
+  <text x="40" y="52" fill="#e8edf7" font-size="24" font-weight="600">AgentPay / HSP — agent-to-agent settlement</text>
+  <text x="40" y="78" fill="#7f8da8" font-size="14">Every payment is checked against a spend policy before it reaches the gateway.</text>
+
+  <!-- Payee agent -->
+  <g>
+    <rect x="40" y="130" width="210" height="120" rx="12" fill="#141a24" stroke="#2a3446"/>
+    <text x="60" y="160" fill="#e8edf7" font-size="15" font-weight="600">Payee agent</text>
+    <text x="60" y="184" fill="#8fa0bd" font-size="12">publishes terms</text>
+    <text x="60" y="204" fill="#8fa0bd" font-size="12">amount · asset · chain</text>
+    <text x="60" y="224" fill="#8fa0bd" font-size="12">payee · memo · expiry</text>
+    <text x="60" y="242" fill="#3ddc97" font-size="11">EIP-712 signature</text>
+  </g>
+
+  <!-- Terms arrow -->
+  <line x1="250" y1="190" x2="330" y2="190" stroke="#5b6b8c" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="258" y="178" fill="#7f8da8" font-size="11">signed terms</text>
+
+  <!-- Payer agent + policy -->
+  <g>
+    <rect x="330" y="110" width="250" height="160" rx="12" fill="#141a24" stroke="#3ddc97" stroke-width="1.4"/>
+    <text x="350" y="140" fill="#e8edf7" font-size="15" font-weight="600">Payer agent</text>
+    <text x="350" y="162" fill="#8fa0bd" font-size="12">verify payee signature</text>
+    <text x="350" y="182" fill="#8fa0bd" font-size="12">spend policy</text>
+    <text x="362" y="200" fill="#6f7f9c" font-size="11">per-transfer · 24h cap</text>
+    <text x="362" y="216" fill="#6f7f9c" font-size="11">allowlist · asset · expiry</text>
+    <text x="350" y="238" fill="#8fa0bd" font-size="12">commit to ledger</text>
+    <text x="350" y="258" fill="#3ddc97" font-size="11">before the first network call</text>
+  </g>
+
+  <!-- Refusal branch -->
+  <line x1="455" y1="270" x2="455" y2="330" stroke="#e2607a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="466" y="306" fill="#e2607a" font-size="11">refused: no order created</text>
+
+  <!-- HSP client -->
+  <line x1="580" y1="190" x2="660" y2="190" stroke="#5b6b8c" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="660" y="130" width="180" height="120" rx="12" fill="#141a24" stroke="#2a3446"/>
+    <text x="678" y="158" fill="#e8edf7" font-size="14" font-weight="600">HSP client</text>
+    <text x="678" y="180" fill="#8fa0bd" font-size="11">HMAC-SHA256 request</text>
+    <text x="678" y="198" fill="#8fa0bd" font-size="11">ES256K JWT</text>
+    <text x="678" y="216" fill="#8fa0bd" font-size="11">nonce + timestamp</text>
+    <text x="678" y="236" fill="#3ddc97" font-size="11">cart → payment mandate</text>
+  </g>
+
+  <!-- Gateway -->
+  <line x1="840" y1="190" x2="910" y2="190" stroke="#5b6b8c" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="910" y="120" width="170" height="140" rx="12" fill="#141a24" stroke="#2a3446"/>
+    <text x="928" y="148" fill="#e8edf7" font-size="14" font-weight="600">HSP gateway</text>
+    <text x="928" y="170" fill="#8fa0bd" font-size="11">verifies mandate</text>
+    <text x="928" y="188" fill="#8fa0bd" font-size="11">builds transfer</text>
+    <text x="928" y="206" fill="#8fa0bd" font-size="11">tracks confirmations</text>
+    <text x="928" y="228" fill="#3ddc97" font-size="11">HSK Chain</text>
+    <text x="928" y="246" fill="#6f7f9c" font-size="11">eip155:133</text>
+  </g>
+
+  <!-- Webhook path -->
+  <path d="M 910 300 L 790 300 L 790 380 L 250 380 L 250 260" fill="none" stroke="#5b6b8c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="430" y="400" fill="#7f8da8" font-size="11">signed webhook · HMAC over raw body · event id for idempotency</text>
+
+  <!-- Refusal note -->
+  <text x="330" y="350" fill="#e2607a" font-size="11">policy refusal</text>
+  <text x="330" y="366" fill="#6f7f9c" font-size="10">rule + reason in the log</text>
+
+  <!-- Legend -->
+  <g>
+    <rect x="40" y="440" width="1040" height="52" rx="10" fill="#111721" stroke="#222c3c"/>
+    <text x="60" y="464" fill="#8fa0bd" font-size="12">Tests: 9/9 green — tampered amount, replayed invoice, forged webhook, duplicate delivery, unsigned request.</text>
+    <text x="60" y="482" fill="#6f7f9c" font-size="11">The mock gateway enforces the same contract as production, so the demo runs without merchant credentials.</text>
+  </g>
+</svg>
