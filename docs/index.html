@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPay / HSP — policy-bound agent settlement on HSK Chain</title>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --panel: #121822;
+    --stroke: #222c3c;
+    --text: #e8edf7;
+    --dim: #8fa0bd;
+    --muted: #6f7f9c;
+    --green: #3ddc97;
+    --red: #e2607a;
+    --amber: #f0be64;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #12202a 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 64px 24px 96px; }
+  .tag {
+    display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--green); border: 1px solid rgba(61,220,151,.4); background: rgba(61,220,151,.07);
+    padding: 6px 12px; border-radius: 999px; font-weight: 600;
+  }
+  h1 { font-size: 46px; line-height: 1.1; margin: 20px 0 12px; letter-spacing: -0.02em; }
+  h1 span { color: var(--green); }
+  .lede { font-size: 19px; color: var(--dim); max-width: 720px; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .video { margin: 36px 0 8px; border: 1px solid var(--stroke); border-radius: 14px; overflow: hidden; background: #000; }
+  video { display: block; width: 100%; }
+  .caption { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  h2 { font-size: 22px; margin: 56px 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--stroke); border-radius: 12px; padding: 18px 20px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--green); font-weight: 600; }
+  .card p { margin: 0; font-size: 14px; color: var(--dim); }
+  .flow { display: grid; gap: 10px; margin: 8px 0 0; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start;
+          background: var(--panel); border: 1px solid var(--stroke); border-radius: 10px; padding: 14px 16px; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: rgba(61,220,151,.12);
+         border: 1px solid rgba(61,220,151,.4); color: var(--green); font-size: 13px; font-weight: 700;
+         display: grid; place-items: center; }
+  .step b { font-weight: 600; }
+  .step p { margin: 2px 0 0; font-size: 14px; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--stroke); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  td.refuse { color: var(--red); }
+  td.pass { color: var(--green); }
+  code, pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre {
+    background: #0c1118; border: 1px solid var(--stroke); border-radius: 12px; padding: 18px;
+    overflow-x: auto; font-size: 13px; color: var(--dim);
+  }
+  pre .g { color: var(--green); }
+  pre .r { color: var(--red); }
+  pre .a { color: var(--amber); }
+  a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(61,220,151,.3); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--stroke);
+    color: var(--text); font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--stroke);
+  }
+  .btn.primary { background: var(--green); color: #06231a; border-color: var(--green); }
+  footer { margin-top: 64px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--stroke); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">HSK Chain Horizon · Seoul — Agent Payments &amp; A2A Settlement</span>
+  <h1>AgentPay / HSP<br><span>Settle, but never over the mandate.</span></h1>
+  <p class="lede">
+    An autonomous agent pays another agent's invoice through the <strong>HashKey Settlement Platform</strong>.
+    A spend policy is enforced before a single request reaches the gateway, so a refusal moves no money
+    and costs nothing. <strong>Signed terms, EIP-712 mandates, replay-protected requests.</strong>
+  </p>
+
+  <div class="video">
+    <video src="demo.mp4" controls playsinline poster=""></video>
+  </div>
+  <p class="caption">The demo runs the real code: one settlement, two policy refusals, one signed webhook. No credentials needed.</p>
+
+  <div class="links">
+    <a class="btn primary" href="https://github.com/Amburadullzz/hsk-a2a-settlement">Repository</a>
+    <a class="btn" href="https://github.com/Amburadullzz/hsk-a2a-settlement#readme">README</a>
+    <a class="btn" href="demo.mp4">Download video</a>
+  </div>
+
+  <h2>What actually happens</h2>
+  <div class="flow">
+    <div class="step"><div class="num">1</div><div><b>Payee agent states its price.</b>
+      <p>Amount, asset, chain, payee, memo and expiry, signed with EIP-712. A payer can prove the terms were not altered in transit.</p></div></div>
+    <div class="step"><div class="num">2</div><div><b>Payer verifies the payee, then its own policy.</b>
+      <p>Per-transfer cap, rolling 24h cap, payee allowlist, funded asset, expiry margin, replay check. Every refusal names the rule it broke.</p></div></div>
+    <div class="step"><div class="num">3</div><div><b>Cart Mandate created at HSP.</b>
+      <p>HMAC-SHA256 signed request with an ES256K JWT. The gateway rejects stale timestamps, reused nonces and edited bodies.</p></div></div>
+    <div class="step"><div class="num">4</div><div><b>Payment Mandate signed.</b>
+      <p>The wallet shows amount, asset, chain, payee and payer as separate fields — what it displays is what the signature covers.</p></div></div>
+    <div class="step"><div class="num">5</div><div><b>Gateway verifies and executes on HSK Chain.</b>
+      <p>The gateway rebuilds the mandate from its own cart and checks the signature against it, so a client cannot widen the amount after signing.</p></div></div>
+    <div class="step"><div class="num">6</div><div><b>Payee is told by signed webhook.</b>
+      <p>HMAC over the raw body plus an event id, so redelivery is acknowledged and counted once.</p></div></div>
+  </div>
+
+  <h2>Why the policy is the interesting part</h2>
+  <div class="grid">
+    <div class="card"><h3>per-transfer cap</h3><p>A mistyped invoice, or a payee that suddenly raises its price 60×.</p></div>
+    <div class="card"><h3>rolling 24h cap</h3><p>A hundred small payments instead of one large one.</p></div>
+    <div class="card"><h3>payee allowlist</h3><p>An agent that talks its way into the payment path.</p></div>
+    <div class="card"><h3>commit before submit</h3><p>A crash between submit and confirmation cannot double-pay.</p></div>
+  </div>
+
+  <h2>Attacks the tests cover</h2>
+  <table>
+    <thead><tr><th>Attack</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Amount edited after the payee signed</td><td class="refuse">refused — payee-signature</td></tr>
+      <tr><td>Same invoice submitted twice</td><td class="refuse">refused — replay</td></tr>
+      <tr><td>Invoice above the per-transfer cap</td><td class="refuse">refused — no order created</td></tr>
+      <tr><td>Payee outside the allowlist</td><td class="refuse">refused — no order created</td></tr>
+      <tr><td>Expired terms</td><td class="refuse">refused — expiry</td></tr>
+      <tr><td>Forged webhook signature</td><td class="refuse">401 — event discarded</td></tr>
+      <tr><td>Duplicated webhook delivery</td><td class="pass">200 duplicate — counted once</td></tr>
+      <tr><td>Unsigned request to the gateway</td><td class="refuse">401</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Run it</h2>
+  <pre><span class="g">$</span> npm install
+<span class="g">$</span> npm run demo     <span class="a"># one settlement, two refusals, one signed webhook</span>
+<span class="g">$</span> npm test         <span class="a"># 9 behaviours, including three attacks</span></pre>
+
+  <footer>
+    Built for HSK Chain Horizon Hackathon · Seoul — track Agent Payments &amp; A2A Settlement (HSP).
+    The HSP client implements the documented merchant contract; the local mock enforces the same
+    contract so the demo is reproducible without production merchant credentials.
+  </footer>
+</div>
+</body>
+</html>

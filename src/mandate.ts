@@ -8,7 +8,11 @@
 import { TypedDataEncoder, type TypedDataDomain } from "ethers";
 import type { Asset, CartMandate, PaymentTerms } from "./hsp/types.js";
 
-export const HSK_CHAIN_ID = 133; // HashKey Chain mainnet. Testnet uses 133 in HSP's sandbox docs.
+export const HSK_MAINNET_CHAIN_ID = 177; // HashKey Chain mainnet (verified: eth_chainId 0xb1)
+export const HSK_TESTNET_CHAIN_ID = 133; // HashKey Chain testnet (verified: eth_chainId 0x85)
+
+/** The demo and tests settle on testnet, so the EIP-712 domain is bound to 133. */
+export const HSK_CHAIN_ID = HSK_TESTNET_CHAIN_ID;
 
 export const domain: TypedDataDomain = {
   name: "HashKeySettlement",

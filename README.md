@@ -135,14 +135,14 @@ src/
 The settlement itself is executed by the HSP gateway, so the deployable artefacts are the two agents
 and the webhook receiver. For mainnet:
 
-1. Fund the payer wallet with the settlement asset on HSK Chain (`eip155:133`).
+1. Fund the payer wallet with the settlement asset on HSK Chain mainnet (`eip155:177`; testnet is `eip155:133`).
 2. Register the merchant account with HSP and set `HSP_BASE_URL`, `HSP_MERCHANT_ID`, `HSP_API_SECRET`,
    `HSP_SIGNING_KEY` in the environment.
 3. Run `WebhookReceiver` behind TLS with a stable public URL, and register it as the merchant webhook.
 4. Set the policy from configuration, not from code: caps, allowlist and asset are deployment inputs.
 
-`HSK_CHAIN_ID` in `src/mandate.ts` is the only chain constant; testnet work uses the same code with a
-different chain id and asset.
+`HSK_MAINNET_CHAIN_ID` (177) and `HSK_TESTNET_CHAIN_ID` (133) in `src/mandate.ts` are the only chain
+constants; the demo runs against testnet, and mainnet is the same code with a different domain.
 
 ---
 

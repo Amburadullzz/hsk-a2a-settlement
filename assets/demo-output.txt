@@ -1,0 +1,45 @@
+AgentPay / HSP — agent-to-agent settlement on HashKey Chain
+================================================================
+
+[1] The paying agent and its limits
+  payer                  0x5CbDd86a2FA8Dc4bDdd8a8f69dBa48572EeC07FB
+  per transfer           0.50 USDT
+  per 24 hours           1.00 USDT
+  payees allowed         0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A
+
+[2] A receiving agent states its price
+  terms id               terms_a01dbde3f871a568
+  amount                 0.42 USDT
+  payee                  0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A
+  signed by payee        0xf59f729cf61d36649494e34d…
+
+[3] The payer verifies the terms, then its own policy
+  cart mandate           cart_terms_a01dbde3f871a568
+  flow id                flow_bac9b1a10c17bb14e16b
+  state                  confirmed
+  tx hash                0xeac802296aad22ab18aa1d9f2a6b33e7da66e34e5b7860ac8dba6052a72255ae
+  ledger                 420000 minor units committed in 24h
+
+[4] An invoice above the per-transfer cap is refused before any money moves
+  outcome                refused
+  rule                   per-transfer-cap
+  reason                 25000000 exceeds the per-transfer cap of 500000
+
+[5] An invoice from an unvetted agent is refused on the allowlist
+  outcome                refused
+  rule                   payee
+  reason                 0x1563915e194D8CfBA1943570603F7606A3115508 is not on the allowlist
+
+[6] The payee is told by signed webhook, not by polling
+  events received        1
+  payment.confirmed      flow_bac9b1a10c17bb14e16b 0xeac802296aad22ab…
+
+[7] Reconciliation
+  gateway state          confirmed
+  confirmed at           2026-11-29T12:46:27.000Z
+  ledger entries         1
+  refused payments       2 (no order created at the gateway)
+
+================================================================
+Settled: 1 invoice, 0.42 USDT. Refused: 1 over cap, 1 unvetted.
+Nothing was sent to the gateway for the refused invoices.
