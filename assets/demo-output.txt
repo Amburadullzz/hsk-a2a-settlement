@@ -8,16 +8,16 @@ AgentPay / HSP — agent-to-agent settlement on HashKey Chain
   payees allowed         0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A
 
 [2] A receiving agent states its price
-  terms id               terms_a01dbde3f871a568
+  terms id               terms_3123e0127d0e7718
   amount                 0.42 USDT
   payee                  0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A
-  signed by payee        0xf59f729cf61d36649494e34d…
+  signed by payee        0xdb2168f0569600397ada139b…
 
 [3] The payer verifies the terms, then its own policy
-  cart mandate           cart_terms_a01dbde3f871a568
-  flow id                flow_bac9b1a10c17bb14e16b
+  cart mandate           cart_terms_3123e0127d0e7718
+  flow id                flow_cc98b8e504eb6c18000f
   state                  confirmed
-  tx hash                0xeac802296aad22ab18aa1d9f2a6b33e7da66e34e5b7860ac8dba6052a72255ae
+  tx hash                0xa93af38472b8dae6acf663f3f11129a231c18bceb145bf4eaccf80cc639ca218
   ledger                 420000 minor units committed in 24h
 
 [4] An invoice above the per-transfer cap is refused before any money moves
@@ -32,11 +32,17 @@ AgentPay / HSP — agent-to-agent settlement on HashKey Chain
 
 [6] The payee is told by signed webhook, not by polling
   events received        1
-  payment.confirmed      flow_bac9b1a10c17bb14e16b 0xeac802296aad22ab…
+  payment.confirmed      flow_cc98b8e504eb6c18000f 0xa93af38472b8dae6…
 
-[7] Reconciliation
+[7] The receipt is anchored on HSK Chain
+  receipt tx             0xcb5cf5efb71a31e42b9fb1d9e1c406ab024efc271e70fc0fa8c099a706f6b8b8
+  block                  3
+  verify(payer, payee, amount) true
+  verify at a wrong amount false (as it should be)
+
+[8] Reconciliation
   gateway state          confirmed
-  confirmed at           2026-11-29T12:46:27.000Z
+  confirmed at           2026-11-29T12:53:43.000Z
   ledger entries         1
   refused payments       2 (no order created at the gateway)
 

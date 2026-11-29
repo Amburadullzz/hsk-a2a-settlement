@@ -155,7 +155,9 @@ def scene_tests(t: float) -> Image.Image:
         d.text((80, y), "ok", font=F_MONO, fill=GREEN)
         d.text((130, y), label, font=F_MONO, fill=color if color != GREEN else TEXT)
         y += 34
-    d.text((80, 570), "9 passed, 0 failed", font=F_H2, fill=GREEN)
+    d.text((80, 552), "9 passed, 0 failed", font=F_H2, fill=GREEN)
+    d.text((80, 596), "+ 9 Foundry tests on the receipt registry: duplicate anchor, non-registrar write, wrong amount.",
+           font=F_SMALL, fill=MUTED)
     return img
 
 

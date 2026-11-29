@@ -6,8 +6,9 @@
  * Run with: npm run demo
  */
 import { rmSync } from "node:fs";
-import { Wallet } from "ethers";
+import { Wallet, keccak256, toUtf8Bytes } from "ethers";
 import { HspClient } from "./hsp/client.js";
+import { anchorFromRpc } from "./onchain/receipts.js";
 import { startMockGateway } from "./mock/gateway.js";
 import { PayeeAgent } from "./payee-agent.js";
 import { PayerAgent } from "./payer-agent.js";
@@ -146,7 +147,34 @@ async function main(): Promise<void> {
     line(event.event, `${event.flowId} ${event.txHash?.slice(0, 18)}…`);
   }
 
-  step(7, "Reconciliation");
+  step(7, "The receipt is anchored on HSK Chain");
+  const receiptsAddress = process.env.RECEIPTS_ADDRESS;
+  const rpcUrl = process.env.RPC_URL;
+  const registrarKey = process.env.REGISTRAR_KEY;
+  if (receiptsAddress && rpcUrl && registrarKey) {
+    const anchor = anchorFromRpc(rpcUrl, receiptsAddress, registrarKey);
+    const termsDigest = keccak256(toUtf8Bytes(JSON.stringify({ ...invoice, payeeSignature: invoice.payeeSignature })));
+    const anchored = await anchor.anchor({
+      mandateDigest: settlement.mandateDigest,
+      termsDigest,
+      flowId: settlement.record.flowId,
+      payer: settlement.payer,
+      payee: settlement.payee,
+      amountMinor: settlement.amountMinor,
+      asset: settlement.asset,
+      settledAt: settlement.settledAt,
+    });
+    line("receipt tx", anchored.txHash);
+    line("block", String(anchored.blockNumber));
+    const verified = await anchor.verify(settlement.mandateDigest, settlement.payer, settlement.payee, settlement.amountMinor);
+    line("verify(payer, payee, amount)", verified ? "true" : "false");
+    const wrongAmount = await anchor.verify(settlement.mandateDigest, settlement.payer, settlement.payee, "25000000");
+    line("verify at a wrong amount", wrongAmount ? "true" : "false (as it should be)");
+  } else {
+    line("receipt", "skipped — set RECEIPTS_ADDRESS, RPC_URL and REGISTRAR_KEY");
+  }
+
+  step(8, "Reconciliation");
   const final = await client.getPayment(settlement.record.flowId);
   line("gateway state", final.state);
   line("confirmed at", new Date((final.confirmedAt ?? 0) * 1000).toISOString());

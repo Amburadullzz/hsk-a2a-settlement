@@ -49,6 +49,14 @@ as a reconciliation fallback. Requests carry an HMAC-SHA256 signature over metho
 nonce and a body digest, plus an ES256K JWT, so a captured request cannot be replayed and a body
 cannot be edited in flight.
 
+**The on-chain part.** HSP settles the money, so the contracts hold no funds and move nothing. What
+the chain adds is evidence: after a payment confirms, the payer anchors one receipt in
+`SettlementReceipts.sol`, keyed by the EIP-712 digest the payer actually signed. It is written once
+(a retried anchor reverts), only the registrar may write, and anyone can call
+`verify(digest, payer, payee, amount)` — which returns false for a different amount or a different
+payee. Nine Foundry tests cover it, including the duplicate-anchor and non-registrar cases. The demo
+anchors a receipt on a local chain and shows both the true and the false verification.
+
 **What is proven, and how.** The repo runs end to end locally against a mock gateway that enforces
 the same contract as production — request signing, nonce replay protection, EIP-712 mandate
 verification, cart expiry, flow ids and signed webhooks. `npm test` runs nine behaviours, three of

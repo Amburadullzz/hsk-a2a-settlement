@@ -3,3 +3,6 @@ node_modules/
 .test-ledger.json
 dist/
 *.log
+contracts/lib/
+contracts/out/
+contracts/cache/

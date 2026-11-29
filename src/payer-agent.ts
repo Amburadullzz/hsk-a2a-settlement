@@ -9,12 +9,23 @@
 import { Wallet } from "ethers";
 import { HspClient } from "./hsp/client.js";
 import type { PaymentRecord, PaymentTerms } from "./hsp/types.js";
-import { domain, mandateTypes, mandateValue } from "./mandate.js";
+import { mandateDigest, domain, mandateTypes, mandateValue } from "./mandate.js";
 import { recoverTermsSigner } from "./payee-agent.js";
 import { SpendPolicy } from "./policy.js";
 
 export type SettlementOutcome =
-  | { status: "settled"; record: PaymentRecord; mandateDigest: string }
+  | {
+      status: "settled";
+      record: PaymentRecord;
+      /** The EIP-712 digest the payer signed — the key a receipt is anchored under. */
+      mandateDigest: string;
+      cartMandateId: string;
+      payer: string;
+      payee: string;
+      amountMinor: string;
+      asset: string;
+      settledAt: number;
+    }
   | { status: "refused"; rule: string; reason: string }
   | { status: "failed"; reason: string; record?: PaymentRecord };
 
@@ -101,7 +112,13 @@ export class PayerAgent {
       return {
         status: "settled",
         record: final,
-        mandateDigest: this.digest(cart.cartMandateId, terms),
+        mandateDigest: mandateDigest(cart, this.address, signedAt),
+        cartMandateId: cart.cartMandateId,
+        payer: this.address,
+        payee: terms.payee,
+        amountMinor: terms.amountMinor,
+        asset: terms.asset,
+        settledAt: final.confirmedAt ?? signedAt,
       };
     } catch (error) {
       this.config.policy.rollback(terms.termsId);
@@ -110,8 +127,4 @@ export class PayerAgent {
     }
   }
 
-  /** The digest is logged with the receipt so a dispute can be settled against one hash. */
-  private digest(cartMandateId: string, terms: PaymentTerms): string {
-    return `${cartMandateId}:${terms.termsId}:${terms.amountMinor}:${terms.asset}`;
-  }
 }

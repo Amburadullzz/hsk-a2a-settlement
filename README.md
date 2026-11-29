@@ -34,6 +34,33 @@ where the webhook never arrives.
 
 ---
 
+## The receipt on HSK Chain
+
+HSP is the settlement rail, so the money never touches our contracts. What the chain adds is
+**evidence**: after a settlement confirms, the payer anchors one receipt in
+`contracts/src/SettlementReceipts.sol`, keyed by the EIP-712 mandate digest the payer actually signed.
+
+- written once per payment — a retried anchor reverts instead of creating a second receipt
+- only the registrar (the merchant backend) may write
+- holds no funds, moves no money; settlement stays in HSP
+- anyone can run `verify(mandateDigest, payer, payee, amountMinor)`, which returns false for a wrong
+  payee or a different amount
+
+That turns a dispute into one call: either the digest verifies for that payer, payee and amount, or
+the payment was never anchored. The demo anchors a receipt on a local chain (anvil) and shows both the
+true and the false case; the deploy script targets HSK Chain testnet (133) and mainnet (177).
+
+```bash
+# contracts: 9 tests
+cd contracts && forge test
+
+# deploy (needs a funded key on the target chain)
+export DEPLOYER_KEY=0x... REGISTRAR=0x... HSK_RPC=https://testnet.hsk.xyz
+forge script script/Deploy.s.sol --rpc-url $HSK_RPC --broadcast
+```
+
+---
+
 ## Why the policy is the interesting part
 
 An agent that can pay is an agent that can be drained. Every rule below is a specific failure it
@@ -64,7 +91,8 @@ gateway rejects the payment. A crash between submit and confirmation therefore c
 | Duplicated webhook delivery | `200 {duplicate:true}`, counted once |
 | Unsigned request to the gateway | `401` |
 
-`npm test` runs all of them against the same code path the demo uses.
+`npm test` runs all of them against the same code path the demo uses. `cd contracts && forge test`
+runs nine more against the receipt registry, including a duplicate anchor and a non-registrar write.
 
 ---
 
@@ -99,7 +127,12 @@ src/
   payer-agent.ts      verify → decide → create cart → sign mandate → submit → confirm
   webhook.ts          HMAC-verified, idempotent webhook receiver
   mock/gateway.ts     local HSP-shaped gateway for the demo and tests
-  demo.ts             the transcript: one settlement, two refusals
+  onchain/receipts.ts anchors and verifies settlement receipts on HSK Chain
+  demo.ts             the transcript: one settlement, two refusals, one anchored receipt
+contracts/
+  src/SettlementReceipts.sol   receipt registry: write once, verify by digest
+  test/SettlementReceipts.t.sol 9 tests
+  script/Deploy.s.sol          deploy to HSK testnet or mainnet
 ```
 
 ---
@@ -149,9 +182,11 @@ constants; the demo runs against testnet, and mainnet is the same code with a di
 ## Status
 
 - Settlement path: working, 9/9 tests green, demo reproducible.
+- Receipt registry: 9/9 Foundry tests green, deployed and exercised on a local chain.
 - Against real HSP: the client implements the documented contract; it has not been run against a live
   merchant account yet, because that account is issued by the organisers.
-- Next: merchant credentials, HSK Chain testnet end-to-end, then mainnet.
+- Next: merchant credentials, a funded deployer on HSK testnet (chain 133) for the registry, then
+  mainnet (chain 177) as the rules require.
 
 ## License
 
